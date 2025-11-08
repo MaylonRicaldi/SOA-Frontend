@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>✏ Editar Alumno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef3f8;
+      text-align: center;
+      padding: 40px;
+    }
+    form {
+      background: #fff;
+      padding: 25px;
+      max-width: 480px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    h2 { color: #003366; margin-bottom: 20px; text-align: center; }
+    label { font-weight: 600; margin-top: 10px; }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 16px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background-color: #0056b3; }
+    .btn-volver {
+      background-color: #6c757d;
+      margin-top: 10px;
+    }
+    .btn-volver:hover { background-color: #5a6268; }
+    #msg { margin-top: 10px; }
+  </style>
+</head>
+
+<body>
+  <h2>✏ Editar Alumno</h2>
+  <div id="msg"></div>
+
+  <form id="form-editar" novalidate>
+    <input type="hidden" id="id" />
+
+    <label for="codigo">Código:</label>
+    <input type="text" id="codigo" required pattern="^[0-9]{8}$" />
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" required pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$" />
+
+    <label for="correo">Correo:</label>
+    <input type="email" id="correo" required />
+
+    <label for="carrera">Carrera:</label>
+    <input type="text" id="carrera" required />
+
+    <label for="ciclo">Ciclo:</label>
+    <input type="text" id="ciclo" required />
+
+    <label for="estado">Estado:</label>
+    <select id="estado">
+      <option value="activo">activo</option>
+      <option value="inactivo">inactivo</option>
+    </select>
+
+    <button type="submit">💾 Guardar Cambios</button>
+    <a href="alumnos.html" class="btn btn-volver d-block">⬅ Volver</a>
+  </form>
+
+  <!-- Enlace correcto al script externo -->
+  <script type="module" src="js/alumnos_editar.js"></script>
+</body>
+</html>

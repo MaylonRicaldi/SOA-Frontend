@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Matrículas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef3f8;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1,
+    h2 {
+      color: #003366;
+      margin-bottom: 25px;
+    }
+
+    a,
+    button {
+      display: inline-block;
+      margin: 8px;
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    a:hover,
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    th,
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #003366;
+      color: #fff;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .btn-volver {
+      background-color: #6c757d;
+    }
+
+    .btn-volver:hover {
+      background-color: #5a6268;
+    }
+
+    #msg {
+      margin-top: 8px;
+      color: #003366;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Gestión de Matrículas</h1>
+
+  <a href="matriculas_form.html">➕ Registrar Nueva Matrícula</a>
+  <div id="msg"></div>
+
+  <h2>Lista de Matrículas</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Estudiante</th>
+        <th>Ciclo Est.</th>
+        <th>Curso</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tbody">
+      <tr>
+        <td colspan="7">Cargando...</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+  <a href="index.html" class="btn-volver">🏠 Volver al Menú Principal</a>
+
+  <script type="module" src="js/matriculas.js"></script>
+</body>
+
+</html>
