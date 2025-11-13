@@ -28,8 +28,8 @@ async function listar() {
         <td>${c.creditos ?? ""}</td>
         <td>${c.ciclo ?? ""}</td>
         <td>
-          <a href="cursos_form.html?id=${c.id}">✏ Editar</a> |
-          <a href="#" data-id="${c.id}" class="btn-del">🗑 Eliminar</a>
+          <a href="cursos_form.html?id=${c.id}">✎ Editar</a> |
+          <a href="#" data-id="${c.id}" class="btn-del">⊘ Ocultar</a>
         </td>
       </tr>
     `
@@ -41,16 +41,16 @@ async function listar() {
   }
 }
 
-async function eliminar(id) {
-  if (!confirm(`¿Eliminar el curso ID ${id}?`)) return;
+async function ocultar(id) {
+  if (!confirm(`¿Ocultar el curso ID ${id}?`)) return;
   try {
     const r = await fetch(`${CURSOS_URL}/${id}`, { method: "DELETE" });
     const json = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(json.message || `HTTP ${r.status}`);
-    $msg.textContent = "Curso eliminado correctamente.";
+    $msg.textContent = "Curso ocultado correctamente.";
     listar();
   } catch (e) {
-    alert("Error al eliminar: " + e.message);
+    alert("Error al ocultar: " + e.message);
   }
 }
 
@@ -58,7 +58,7 @@ $tbody.addEventListener("click", (ev) => {
   const el = ev.target.closest(".btn-del");
   if (!el) return;
   const id = el.getAttribute("data-id");
-  eliminar(id);
+  ocultar(id);
 });
 
 listar();
