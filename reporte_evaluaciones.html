@@ -13,7 +13,6 @@
   th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: center; }
   th { background-color: #003366; color: white; }
   tr:hover { background-color: #f1f1f1; }
-  .btn-acciones { margin-top: 15px; display: flex; flex-direction: column; gap: 10px; }
   #msg { min-height: 24px; }
 </style>
 </head>
@@ -24,6 +23,7 @@
 <div class="d-flex justify-content-center">
   <form id="form-reporte" class="w-75">
     <div class="row g-3 align-items-center">
+      
       <div class="col-md-5">
         <label for="alumno_id" class="form-label">Selecciona un estudiante:</label>
         <select class="form-select" id="alumno_id" name="alumno_id" required>
@@ -42,13 +42,9 @@
       </div>
 
       <div class="col-md-3 d-flex flex-column align-items-end">
-        <button type="submit" class="btn btn-secondary w-100 mb-2">Aceptar</button>
-
-        <div class="btn-acciones w-100">
-          <button type="button" id="btn-promover"  class="btn btn-primary w-100" disabled>⬆ Promover al siguiente ciclo</button>
-          <button type="button" id="btn-excepcion" class="btn btn-primary w-100" disabled>⬇ Excepción: Reducir ciclo</button>
-        </div>
+        <button type="submit" class="btn btn-secondary w-100">Aceptar</button>
       </div>
+
     </div>
 
     <div id="msg" class="text-danger mt-2"></div>

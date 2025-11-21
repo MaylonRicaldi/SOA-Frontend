@@ -10,8 +10,9 @@ const $msg = document.getElementById("msg");
 const $tbody = document.getElementById("tbody");
 const $card = document.getElementById("card-resultados");
 
-const $btnPromover = document.getElementById("btn-promover");
-const $btnExcepcion = document.getElementById("btn-excepcion");
+// ⛔ SE QUITAN ESTAS DOS LÍNEAS
+// const $btnPromover = document.getElementById("btn-promover");
+// const $btnExcepcion = document.getElementById("btn-excepcion");
 
 function setLoadingTable() {
   $card.classList.remove("d-none");
@@ -73,6 +74,7 @@ $form.addEventListener("submit", async (ev) => {
     $msg.textContent = "Selecciona un estudiante.";
     return;
   }
+
   setLoadingTable();
 
   try {
@@ -87,15 +89,6 @@ $form.addEventListener("submit", async (ev) => {
     renderTabla(json.data);
     $card.classList.remove("d-none");
 
-    // Habilitar / deshabilitar botones según reglas
-    const opcion = ($opcion.value || "").trim();
-    const alumnoId = json.alumno_id;
-    $btnExcepcion.disabled = !alumnoId;
-
-    // Para "promover": solo tiene sentido cuando la opción es "ultimo"
-    // El backend validará de todas formas, aquí solo UX:
-    $btnPromover.disabled = !(alumnoId && opcion === "ultimo");
-
     if (json.mensaje) {
       $msg.textContent = json.mensaje;
     } else {
@@ -103,46 +96,6 @@ $form.addEventListener("submit", async (ev) => {
     }
   } catch (e) {
     $tbody.innerHTML = `<tr><td colspan="4">Error: ${e.message}</td></tr>`;
-  }
-});
-
-$btnPromover.addEventListener("click", async () => {
-  $msg.textContent = "";
-  const alumnoId = $alumno.value;
-  if (!alumnoId) return;
-
-  if (!confirm("¿Promover al siguiente ciclo?")) return;
-  try {
-    const r = await fetch(`${REPORTES_URL}/promover/${alumnoId}`, {
-      method: "POST",
-    });
-    const json = await r.json();
-    if (!r.ok) throw new Error(json.message || `HTTP ${r.status}`);
-    alert(json.message || "Promoción realizada.");
-    // refrescar form para reflejar posible cambio de ciclo
-    $form.requestSubmit();
-  } catch (e) {
-    alert(`No se pudo promover: ${e.message}`);
-  }
-});
-
-$btnExcepcion.addEventListener("click", async () => {
-  $msg.textContent = "";
-  const alumnoId = $alumno.value;
-  if (!alumnoId) return;
-
-  if (!confirm("¿Aplicar excepción y reducir ciclo?")) return;
-  try {
-    const r = await fetch(`${REPORTES_URL}/excepcion/${alumnoId}`, {
-      method: "POST",
-    });
-    const json = await r.json();
-    if (!r.ok) throw new Error(json.message || `HTTP ${r.status}`);
-    alert(json.message || "Excepción aplicada.");
-    // refrescar para ver ciclo actualizado
-    $form.requestSubmit();
-  } catch (e) {
-    alert(`No se pudo aplicar la excepción: ${e.message}`);
   }
 });
 
