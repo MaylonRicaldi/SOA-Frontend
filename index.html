@@ -6,44 +6,140 @@
     <title>Inicio - Sistema de Gestión Académica</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #eef3f8;
-            text-align: center;
-            padding-top: 50px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #e8f2ff;
+            /* MÁS CELESTE */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
+        /* Título general */
         h1 {
-            color: #003366;
+            margin-top: 40px;
             margin-bottom: 40px;
+            color: #1b4f9c;
+            /* AZUL UNIVERSITARIO */
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        a {
-            display: block;
-            margin: 15px auto;
-            width: 280px;
-            padding: 15px;
-            background-color: #007bff;
-            color: white;
-            border-radius: 8px;
+        h1::before {
+            content: "🎓";
+            font-size: 34px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 80%;
+            max-width: 1100px;
+        }
+
+        /* TARJETAS */
+        .card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0px 3px 10px rgba(0, 110, 255, 0.12);
+            /* SOMBRA AZUL SUAVE */
+            text-align: center;
+            transition: 0.25s ease;
+            cursor: pointer;
             text-decoration: none;
-            transition: 0.3s;
+            color: inherit;
+            border: 1px solid #d9e8ff;
+            /* BORDE CELESTE */
         }
 
-        a:hover {
-            background-color: #0056b3;
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 8px 18px rgba(0, 110, 255, 0.18);
+        }
+
+        /* ÍCONOS REDONDOS */
+        .icon {
+            width: 70px;
+            height: 70px;
+            background: #d5e7ff;
+            /* CELESTE MÁS FUERTE */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 34px;
+            color: #257bff;
+            /* AZUL ENCENDIDO */
+            box-shadow: inset 0px 0px 8px rgba(0, 110, 255, 0.25);
+        }
+
+        /* TITULOS DE CADA TARJETA */
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1b4f9c;
+        }
+
+        /* DESCRIPCIÓN */
+        .card-desc {
+            font-size: 14px;
+            color: #517aac;
         }
     </style>
 </head>
 
 <body>
+
     <h1>Sistema de Gestión Académica</h1>
 
-    <a href="alumnos.html">Gestión de Alumnos</a>
-    <a href="cursos.html">Gestión de Cursos</a>
-    <a href="matriculas.html">Matrículas</a>
-    <a href="evaluaciones.html">Evaluación de Cursos</a>
-    <a href="promoveer.html">Promoveer Estudiantes</a>
-    <a href="reporte_evaluaciones.html">Reporte de Evaluaciones</a>
+    <div class="grid">
+
+        <a href="alumnos.html" class="card">
+            <div class="icon">👤</div>
+            <div class="card-title">Gestión de Alumnos</div>
+            <div class="card-desc">Administrar información de estudiantes</div>
+        </a>
+
+        <a href="cursos.html" class="card">
+            <div class="icon">📘</div>
+            <div class="card-title">Gestión de Cursos</div>
+            <div class="card-desc">Organizar y gestionar cursos académicos</div>
+        </a>
+
+        <a href="matriculas.html" class="card">
+            <div class="icon">📝</div>
+            <div class="card-title">Matrículas</div>
+            <div class="card-desc">Procesar inscripciones de estudiantes</div>
+        </a>
+
+        <a href="evaluaciones.html" class="card">
+            <div class="icon">📊</div>
+            <div class="card-title">Evaluación de Cursos</div>
+            <div class="card-desc">Calificar y evaluar rendimiento</div>
+        </a>
+
+        <a href="promoveer.html" class="card">
+            <div class="icon">📈</div>
+            <div class="card-title">Promover Estudiantes</div>
+            <div class="card-desc">Gestionar promociones académicas</div>
+        </a>
+
+        <a href="reporte_evaluaciones.html" class="card">
+            <div class="icon">🎓</div>
+            <div class="card-title">Reporte de Evaluaciones</div>
+            <div class="card-desc">Generar informes y estadísticas</div>
+        </a>
+
+    </div>
 
 </body>
 
