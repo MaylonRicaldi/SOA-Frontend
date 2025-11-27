@@ -32,7 +32,14 @@ async function cargarEstudiantes() {
   const r = await fetch(`${ESTUDIANTES_URL}/`);
   if (!r.ok) throw new Error(`Estudiantes HTTP ${r.status}`);
   const json = await r.json();
-  estudiantes = Array.isArray(json.data) ? json.data : [];
+  const todosEstudiantes = Array.isArray(json.data) ? json.data : [];
+  
+  // FILTRAR SOLO ESTUDIANTES ACTIVOS
+  estudiantes = todosEstudiantes.filter((e) => {
+    const estado = (e.estado ?? "").toLowerCase();
+    return estado === "activo";
+  });
+
   // Poblar select de alumnos: "Nombre (Carrera - Ciclo X)"
   estudiantes
     .sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""))
@@ -42,6 +49,11 @@ async function cargarEstudiantes() {
       })`;
       option($alumno, txt, e.id);
     });
+
+  // Mensaje si no hay estudiantes activos
+  if (estudiantes.length === 0) {
+    showMsg("warning", "⚠ No hay estudiantes activos disponibles para matricular.");
+  }
 }
 
 async function cargarCursos() {

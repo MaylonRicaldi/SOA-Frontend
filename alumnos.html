@@ -1,85 +1,179 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Gestión de Alumnos</title>
-<style>
-body {
-    font-family: Arial, sans-serif;
-    background-color: #eef3f8;
-    text-align: center;
-    padding: 40px;
-}
-h1 {
-    color: #003366;
-    margin-bottom: 30px;
-}
-a, button {
-    display: inline-block;
-    margin: 8px;
-    padding: 10px 15px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: 0.3s;
-}
-a:hover, button:hover {
-    background-color: #0056b3;
-}
-table {
-    width: 90%;
-    margin: 20px auto;
-    border-collapse: collapse;
-    background-color: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
-}
-th, td {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-}
-th {
-    background-color: #003366;
-    color: white;
-}
-tr:hover {
-    background-color: #f1f1f1;
-}
-.btn-volver {
-    background-color: #6c757d;
-}
-.btn-volver:hover {
-    background-color: #5a6268;
-}
-#msg { margin-top: 8px; color: #003366; }
-</style>
+    <meta charset="UTF-8">
+    <title>Gestión de Alumnos</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #e8f2ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #003366;
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 32px;
+        }
+
+        a, button {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 20px;
+            background-color: #257bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+            font-weight: 500;
+            font-size: 15px;
+            box-shadow: 0px 3px 8px rgba(37, 123, 255, 0.25);
+        }
+
+        a:hover, button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0px 5px 12px rgba(37, 123, 255, 0.35);
+        }
+
+        /* BOTÓN NUEVO ALUMNO - MISMO COLOR QUE VOLVER AL MENÚ */
+        a.btn-nuevo {
+            background-color: #6c8ab8;
+        }
+
+        a.btn-nuevo:hover {
+            background-color: #5a7099;
+        }
+
+        /* BOTÓN EDITAR (NARANJA PROFESIONAL - MÁS TRANSPARENTE) */
+        td a.btn-editar,
+        a.btn-editar {
+            background-color: rgba(255, 140, 66, 0.7) !important;
+            box-shadow: 0px 3px 8px rgba(255, 140, 66, 0.2) !important;
+        }
+
+        td a.btn-editar:hover,
+        a.btn-editar:hover {
+            background-color: rgba(230, 122, 46, 0.85) !important;
+            box-shadow: 0px 5px 12px rgba(255, 140, 66, 0.3) !important;
+        }
+
+        /* BOTÓN ELIMINAR (ROJO PROFESIONAL - MÁS TRANSPARENTE) */
+        td a.btn-eliminar,
+        a.btn-eliminar {
+            background-color: rgba(230, 57, 70, 0.7) !important;
+            box-shadow: 0px 3px 8px rgba(230, 57, 70, 0.2) !important;
+        }
+
+        td a.btn-eliminar:hover,
+        a.btn-eliminar:hover {
+            background-color: rgba(214, 40, 40, 0.85) !important;
+            box-shadow: 0px 5px 12px rgba(230, 57, 70, 0.3) !important;
+        }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 3px 10px rgba(0, 110, 255, 0.12);
+            border: 1px solid #d9e8ff;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #e3ecf7;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #1b4f9c;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        tr:hover {
+            background-color: #f0f7ff;
+        }
+
+        .btn-volver {
+            background-color: #6c8ab8;
+        }
+
+        .btn-volver:hover {
+            background-color: #5a7099;
+        }
+
+        .btn-secundario {
+            background-color: #95a5a6;
+        }
+
+        .btn-secundario:hover {
+            background-color: #7f8c8d;
+        }
+
+        #msg {
+            margin-top: 12px;
+            color: #1b4f9c;
+            font-weight: 500;
+        }
+
+        .estado-activo {
+            color: #27ae60;
+            background-color: #d4edda;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .estado-inactivo {
+            color: #e74c3c;
+            background-color: #f8d7da;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Gestión de Alumnos</h1>
+    <h1>Gestión de Alumnos</h1>
 
-<a href="alumnos_form.html">➕ Nuevo Alumno</a>
-<div id="msg"></div>
+    <a href="alumnos_form.html" class="btn-nuevo">Nuevo Alumno</a>
 
-<table>
-    <thead>
-        <tr>
-            <th>ID</th><th>Código</th><th>Nombre</th><th>Correo</th>
-            <th>Carrera</th><th>Ciclo</th><th>Estado</th><th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody id="tbody">
-        <tr><td colspan="8">Cargando...</td></tr>
-    </tbody>
-</table>
+    <div id="msg"></div>
 
-<br>
-<a href="index.html" class="btn-volver">🏠 Volver al Menú Principal</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Carrera</th>
+                <th>Ciclo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
 
-<script type="module" src="js/alumnos.js"></script>
+        <tbody id="tbody">
+            <tr><td colspan="8">Cargando...</td></tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a href="index.html" class="btn-volver">Volver al Menú Principal</a>
+
+    <script type="module" src="js/alumnos.js"></script>
+
 </body>
 </html>

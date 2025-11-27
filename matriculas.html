@@ -7,73 +7,150 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background-color: #eef3f8;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #e8f2ff;
       text-align: center;
       padding: 40px;
     }
 
-    h1,
-    h2 {
+    h1 {
       color: #003366;
       margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 32px;
+    }
+
+    h2 {
+      color: #1b4f9c;
+      margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 24px;
     }
 
     a,
     button {
       display: inline-block;
       margin: 8px;
-      padding: 10px 15px;
-      background-color: #007bff;
-      color: #fff;
+      padding: 12px 20px;
+      background-color: #257bff;
+      color: white;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       text-decoration: none;
       cursor: pointer;
-      transition: .3s;
+      transition: 0.25s ease;
+      font-weight: 500;
+      font-size: 15px;
+      box-shadow: 0px 3px 8px rgba(37, 123, 255, 0.25);
     }
 
     a:hover,
     button:hover {
       background-color: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0px 5px 12px rgba(37, 123, 255, 0.35);
+    }
+
+    /* BOTÓN REGISTRAR NUEVA MATRÍCULA - MISMO COLOR QUE VOLVER AL MENÚ */
+    a.btn-nuevo {
+      background-color: #6c8ab8;
+    }
+
+    a.btn-nuevo:hover {
+      background-color: #5a7099;
+    }
+
+    /* BOTÓN EDITAR (NARANJA PROFESIONAL - MÁS TRANSPARENTE) */
+    td a.btn-editar,
+    a.btn-editar {
+      background-color: rgba(255, 140, 66, 0.7) !important;
+      box-shadow: 0px 3px 8px rgba(255, 140, 66, 0.2) !important;
+    }
+
+    td a.btn-editar:hover,
+    a.btn-editar:hover {
+      background-color: rgba(230, 122, 46, 0.85) !important;
+      box-shadow: 0px 5px 12px rgba(255, 140, 66, 0.3) !important;
+    }
+
+    /* BOTÓN ELIMINAR (ROJO PROFESIONAL - MÁS TRANSPARENTE) */
+    td a.btn-eliminar,
+    a.btn-eliminar {
+      background-color: rgba(230, 57, 70, 0.7) !important;
+      box-shadow: 0px 3px 8px rgba(230, 57, 70, 0.2) !important;
+    }
+
+    td a.btn-eliminar:hover,
+    a.btn-eliminar:hover {
+      background-color: rgba(214, 40, 40, 0.85) !important;
+      box-shadow: 0px 5px 12px rgba(230, 57, 70, 0.3) !important;
     }
 
     table {
       width: 90%;
       margin: 20px auto;
       border-collapse: collapse;
-      background-color: #fff;
-      border-radius: 10px;
+      background-color: white;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      box-shadow: 0px 3px 10px rgba(0, 110, 255, 0.12);
+      border: 1px solid #d9e8ff;
     }
 
     th,
     td {
-      padding: 10px;
-      border-bottom: 1px solid #ddd;
+      padding: 14px 10px;
+      border-bottom: 1px solid #e3ecf7;
+      font-size: 14px;
     }
 
     th {
-      background-color: #003366;
-      color: #fff;
+      background-color: #1b4f9c;
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
 
     tr:hover {
-      background-color: #f1f1f1;
+      background-color: #f0f7ff;
     }
 
     .btn-volver {
-      background-color: #6c757d;
+      background-color: #6c8ab8;
     }
 
     .btn-volver:hover {
-      background-color: #5a6268;
+      background-color: #5a7099;
     }
 
     #msg {
-      margin-top: 8px;
-      color: #003366;
+      margin-top: 12px;
+      color: #1b4f9c;
+      font-weight: 500;
+    }
+
+    .estado-activo {
+      color: #27ae60;
+      font-weight: 600;
+      background-color: #d4edda;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .estado-inactivo {
+      color: #e74c3c;
+      font-weight: 600;
+      background-color: #f8d7da;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .estado-pendiente {
+      color: #f39c12;
+      font-weight: 600;
+      background-color: #fff3cd;
+      padding: 4px 10px;
+      border-radius: 6px;
     }
   </style>
 </head>
@@ -82,7 +159,7 @@
 
   <h1>Gestión de Matrículas</h1>
 
-  <a href="matriculas_form.html">✚ Registrar nueva matrícula</a>
+  <a href="matriculas_form.html" class="btn-nuevo">Registrar nueva matrícula</a>
   <div id="msg"></div>
 
   <h2>Lista de Matrículas</h2>
@@ -107,7 +184,7 @@
   </table>
 
   <br />
-  <a href="index.html" class="btn-volver">⌂ Volver al menú principal</a>
+  <a href="index.html" class="btn-volver">Volver al menú principal</a>
 
   <script type="module" src="js/matriculas.js"></script>
 </body>

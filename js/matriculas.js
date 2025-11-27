@@ -32,21 +32,31 @@ async function listarMatriculas() {
     }
 
     $tbody.innerHTML = data
-      .map(
-        (m) => `
+      .map((m) => {
+        // Determinar clase de estado
+        let estadoClass = '';
+        const estado = (m.estado ?? '').toLowerCase();
+        
+        if (estado === 'activo') {
+          estadoClass = 'estado-activo';
+        } else if (estado === 'aprobado') {
+          estadoClass = 'estado-activo';
+        }
+
+        return `
       <tr>
         <td>${m.id}</td>
         <td>${m.estudiante ?? ""}</td>
         <td>${m.ciclo_estudiante ?? ""}</td>
         <td>${m.curso ?? ""}</td>
         <td>${fmtFecha(m.fecha)}</td>
-        <td>${m.estado ?? ""}</td>
+        <td><span class="${estadoClass}">${m.estado ?? ""}</span></td>
         <td>
-          <a href="matriculas_editar.html?id=${m.id}">✏ Editar</a> |
-          <a href="#" class="btn-del" data-id="${m.id}">🗑 Eliminar</a>
+          <a href="matriculas_editar.html?id=${m.id}" class="btn-editar">Editar</a>
+          <a href="#" class="btn-del btn-eliminar" data-id="${m.id}">Eliminar</a>
         </td>
-      </tr>`
-      )
+      </tr>`;
+      })
       .join("");
   } catch (e) {
     console.error(e);

@@ -7,42 +7,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background-color: #eef3f8;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #e8f2ff;
       text-align: center;
       padding: 40px;
     }
 
     h1 {
-      color: #663300;
+      color: #003366;
       margin-bottom: 30px;
+      font-weight: 600;
+      font-size: 32px;
     }
 
     a,
     button {
       display: inline-block;
       margin: 8px;
-      padding: 10px 15px;
-      background-color: #28a745;
+      padding: 12px 20px;
+      background-color: #257bff;
       color: white;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       text-decoration: none;
       cursor: pointer;
-      transition: .3s;
+      transition: 0.25s ease;
+      font-weight: 500;
+      font-size: 15px;
+      box-shadow: 0px 3px 8px rgba(37, 123, 255, 0.25);
     }
 
     a:hover,
     button:hover {
-      background-color: #1e7e34;
+      background-color: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0px 5px 12px rgba(37, 123, 255, 0.35);
+    }
+
+    /* BOTÓN RESTAURAR (CYAN PROFESIONAL - TRANSPARENTE) */
+    td button.btn-restore,
+    button.btn-restore {
+      background-color: rgba(23, 162, 184, 0.7) !important;
+      box-shadow: 0px 3px 8px rgba(23, 162, 184, 0.2) !important;
+    }
+
+    td button.btn-restore:hover,
+    button.btn-restore:hover {
+      background-color: rgba(17, 138, 158, 0.85) !important;
+      box-shadow: 0px 5px 12px rgba(23, 162, 184, 0.3) !important;
     }
 
     .btn-volver {
-      background-color: #6c757d;
+      background-color: #6c8ab8;
     }
 
     .btn-volver:hover {
-      background-color: #5a6268;
+      background-color: #5a7099;
     }
 
     table {
@@ -50,29 +70,34 @@
       margin: 20px auto;
       border-collapse: collapse;
       background-color: #fff;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, .1);
+      box-shadow: 0px 3px 10px rgba(0, 110, 255, 0.12);
+      border: 1px solid #d9e8ff;
     }
 
     th,
     td {
-      padding: 10px;
-      border-bottom: 1px solid #ddd;
+      padding: 14px 10px;
+      border-bottom: 1px solid #e3ecf7;
+      font-size: 14px;
     }
 
     th {
-      background-color: #663300;
+      background-color: #1b4f9c;
       color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
 
     tr:hover {
-      background-color: #f1f1f1;
+      background-color: #f0f7ff;
     }
 
     #msg {
-      margin-top: 8px;
-      color: #663300;
+      margin-top: 12px;
+      color: #1b4f9c;
+      font-weight: 500;
     }
   </style>
 </head>

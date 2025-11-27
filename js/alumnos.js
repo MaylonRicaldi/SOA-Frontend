@@ -18,7 +18,9 @@ async function listar() {
       return;
     }
 
-    $tbody.innerHTML = data.map(a => `
+    $tbody.innerHTML = data.map(a => {
+      const estadoClass = a.estado === 'activo' ? 'estado-activo' : 'estado-inactivo';
+      return `
       <tr>
         <td>${a.id}</td>
         <td>${a.codigo ?? ""}</td>
@@ -26,13 +28,14 @@ async function listar() {
         <td>${a.correo ?? ""}</td>
         <td>${a.carrera ?? ""}</td>
         <td>${a.ciclo ?? ""}</td>
-        <td>${a.estado ?? ""}</td>
+        <td><span class="${estadoClass}">${a.estado ?? ""}</span></td>
         <td>
-          <a href="alumnos_form.html?id=${a.id}">✏ Editar</a> |
-          <a href="#" data-id="${a.id}" class="btn-del">🗑 Eliminar</a>
+          <a href="alumnos_form.html?id=${a.id}" class="btn-editar">Editar</a>
+          <a href="#" data-id="${a.id}" class="btn-del btn-eliminar">Eliminar</a>
         </td>
       </tr>
-    `).join("");
+    `;
+    }).join("");
   } catch (e) {
     console.error(e);
     $tbody.innerHTML = `<tr><td colspan="8">Error al cargar: ${e.message}</td></tr>`;

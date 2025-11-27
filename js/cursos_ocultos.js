@@ -28,7 +28,7 @@ async function listarOcultos() {
         <td>${c.creditos ?? ""}</td>
         <td>${c.ciclo ?? ""}</td>
         <td>
-          <button data-id="${c.id}" class="btn-restore">♻ Restaurar</button>
+          <button data-id="${c.id}" class="btn-restore">Restaurar</button>
         </td>
       </tr>
     `

@@ -44,13 +44,13 @@ async function cargarEvaluaciones() {
 
 function estadoNota(nota) {
   if (nota === null || nota === "" || typeof nota === "undefined") {
-    return '<span class="badge-miss">⚠️ Falta nota</span>';
+    return '<span class="badge-miss">Falta nota</span>';
   }
   const v = Number(nota);
-  if (!isFinite(v)) return '<span class="badge-miss">⚠️ Falta nota</span>';
+  if (!isFinite(v)) return '<span class="badge-miss">Falta nota</span>';
   return v >= 10.5
-    ? '<span class="badge-checked">✅ Aprobado</span>'
-    : '<span class="badge-fail">❌ Desaprobado</span>';
+    ? '<span class="badge-checked">Aprobado</span>'
+    : '<span class="badge-fail">Desaprobado</span>';
 }
 
 function renderTabla() {
@@ -83,8 +83,8 @@ function renderTabla() {
       <td>${ev.nota ?? ""}</td>
       <td>${estadoNota(ev.nota)}</td>
       <td>
-        <a href="./evaluaciones_editar.html?id=${ev.id}">✏ Editar</a> |
-        <a href="./evaluaciones_eliminar.html?id=${ev.id}">🗑 Eliminar</a>
+        <a href="./evaluaciones_editar.html?id=${ev.id}" class="btn-editar">Editar</a>
+        <a href="./evaluaciones_eliminar.html?id=${ev.id}" class="btn-eliminar">Eliminar</a>
       </td>
     </tr>
   `

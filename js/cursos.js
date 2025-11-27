@@ -28,8 +28,8 @@ async function listar() {
         <td>${c.creditos ?? ""}</td>
         <td>${c.ciclo ?? ""}</td>
         <td>
-          <a href="cursos_form.html?id=${c.id}">✎ Editar</a> |
-          <a href="#" data-id="${c.id}" class="btn-del">⊘ Ocultar</a>
+          <a href="cursos_form.html?id=${c.id}" class="btn-editar">Editar</a>
+          <a href="#" data-id="${c.id}" class="btn-del btn-ocultar">Ocultar</a>
         </td>
       </tr>
     `
